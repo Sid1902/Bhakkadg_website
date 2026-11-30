@@ -182,6 +182,19 @@
 .animate-marquee {
   animation: marquee 28s linear infinite;
 }
+.animate-marquee-slow {
+  animation: marquee 80s linear infinite;
+}
+/* Soft fade at the left/right edges of a marquee */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow {
+    animation-duration: 240s;
+  }
+}
 
 ::selection {
   background: var(--brand-gold);

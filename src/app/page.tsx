@@ -49,20 +49,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- FEATURE STRIP ---------- */}
-      <section className="border-y border-border bg-white/60 py-10">
-        <div className="container-brand">
-          <div className="flex flex-col items-center gap-8 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-14 sm:gap-y-6">
-            {features.map((item) => (
-              <div key={item.title} className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary">
-                  <item.icon size={20} />
-                </div>
-                <div className="min-w-0">
-                  <p className="whitespace-nowrap font-heading text-sm font-bold text-brand-navy">{item.title}</p>
-                  <p className="whitespace-nowrap text-xs text-muted-foreground">{item.body}</p>
-                </div>
-              </div>
+      {/* ---------- FEATURE STRIP (slow scrolling marquee) ---------- */}
+      <section aria-label="Why BHAKKADG'S" className="border-y border-border bg-white/60 py-4 sm:py-5">
+        <div className="marquee-mask group overflow-hidden">
+          {/* Two identical halves; the track slides by -50% so the loop is seamless. */}
+          <div className="animate-marquee-slow flex w-max group-hover:[animation-play-state:paused]">
+            {[0, 1].map((half) => (
+              <ul key={half} aria-hidden={half === 1 ? true : undefined} className="flex shrink-0">
+                {Array.from({ length: 3 }, () => features)
+                  .flat()
+                  .map((item, i) => (
+                    <li key={`${item.title}-${i}`} className="flex shrink-0 items-center gap-3 pr-12 sm:pr-16">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary sm:h-10 sm:w-10">
+                        <item.icon size={18} />
+                      </span>
+                      <span className="whitespace-nowrap">
+                        <span className="font-heading text-sm font-bold text-brand-navy">{item.title}</span>
+                        <span className="mx-2 text-primary/60">·</span>
+                        <span className="text-xs text-muted-foreground sm:text-sm">{item.body}</span>
+                      </span>
+                    </li>
+                  ))}
+              </ul>
             ))}
           </div>
         </div>
