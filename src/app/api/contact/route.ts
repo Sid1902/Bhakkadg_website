@@ -40,6 +40,7 @@ function buildEmail(d: ContactPayload) {
     ["Name", d.name],
     ["Email", d.email],
     ["Phone", d.phone || "—"],
+    ["Trade name", d.tradeName || "—"],
     ["Enquiry type", d.inquiryType],
   ];
 
@@ -129,7 +130,7 @@ export async function POST(request: Request) {
       from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
       to: process.env.CONTACT_TO_EMAIL || site.email,
       replyTo: data.email,
-      subject: `New enquiry from ${data.name} (${data.inquiryType})`,
+      subject: `New enquiry from ${data.name}${data.tradeName ? ` – ${data.tradeName}` : ""} (${data.inquiryType})`,
       text,
       html,
     });

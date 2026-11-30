@@ -83,6 +83,10 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <p className="text-xs text-muted-foreground">
+        Fields marked with <span className="text-red-600">*</span> are required.
+      </p>
+
       {/* Honeypot: hidden from people and screen readers; bots that fill it are silently dropped. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
@@ -95,10 +99,14 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
+        <Field label="Trade Name" name="tradeName" placeholder="Your shop / business name" maxLength={limits.tradeNameMax} autoComplete="organization" error={fieldErrors.tradeName} />
         <Field label="Phone" name="phone" type="tel" placeholder="+91 00000 00000" maxLength={limits.phoneMax} autoComplete="tel" error={fieldErrors.phone} />
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="inquiryType" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            I&apos;m reaching out as a
+            I&apos;m reaching out as a <RequiredMark />
           </label>
           <div className="relative">
             <select
@@ -123,7 +131,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="message" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Message
+          Message <RequiredMark />
         </label>
         <textarea
           id="message"
@@ -190,6 +198,14 @@ export function ContactForm() {
   );
 }
 
+function RequiredMark() {
+  return (
+    <span aria-hidden="true" className="text-red-600">
+      *
+    </span>
+  );
+}
+
 function FieldError({ id, message }: { id: string; message: string }) {
   return (
     <p id={id} className="mt-1.5 text-xs text-red-600">
@@ -221,7 +237,7 @@ function Field({
   return (
     <div>
       <label htmlFor={name} className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        {label}
+        {label} {required ? <RequiredMark /> : <span className="font-normal normal-case tracking-normal">(optional)</span>}
       </label>
       <input
         id={name}

@@ -21,6 +21,7 @@ export const limits = {
   nameMin: 2,
   nameMax: 100,
   emailMax: 254,
+  tradeNameMax: 120,
   phoneMax: 20,
   messageMin: 10,
   messageMax: 5000,
@@ -30,6 +31,7 @@ export type ContactPayload = {
   name: string;
   email: string;
   phone: string;
+  tradeName: string;
   inquiryType: InquiryType;
   message: string;
 };
@@ -49,6 +51,7 @@ export function validateContact(
   const name = str(raw.name);
   const email = str(raw.email);
   const phone = str(raw.phone);
+  const tradeName = str(raw.tradeName);
   const inquiryType = str(raw.inquiryType);
   const message = str(raw.message);
   const errors: Record<string, string> = {};
@@ -67,6 +70,10 @@ export function validateContact(
       errors.phone = "Please enter a valid phone number.";
   }
 
+  if (tradeName.length > limits.tradeNameMax)
+    errors.tradeName = `Trade name must be under ${limits.tradeNameMax} characters.`;
+  else if (LINE_BREAK_RE.test(tradeName)) errors.tradeName = "Trade name can't contain line breaks.";
+
   if (!(inquiryTypes as readonly string[]).includes(inquiryType))
     errors.inquiryType = "Please choose an option.";
 
@@ -78,5 +85,5 @@ export function validateContact(
     errors.message = "Please include no more than 3 links.";
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
-  return { ok: true, data: { name, email, phone, inquiryType: inquiryType as InquiryType, message } };
+  return { ok: true, data: { name, email, phone, tradeName, inquiryType: inquiryType as InquiryType, message } };
 }
