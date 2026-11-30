@@ -1,39 +1,18 @@
-import { Resend } from "resend";
 import { site } from "@/lib/site";
 import { HONEYPOT_FIELD, MIN_FILL_TIME_MS, validateContact, type ContactPayload } from "@/lib/contact";
+import {
+  GENERIC_SEND_ERROR,
+  SUBJECT_PREFIX,
+  clientIp,
+  createRateLimiter,
+  escapeHtml,
+  sendNotification,
+} from "@/lib/email-server";
 
-// Environment variables (set in Vercel → Settings → Environment Variables, and in .env.local for local dev):
-//   RESEND_API_KEY      required — from https://resend.com/api-keys
-//   CONTACT_TO_EMAIL    optional — where enquiries go (defaults to site.email)
-//   CONTACT_FROM_EMAIL  optional — sender; must be on a domain verified in Resend.
-//                       Defaults to Resend's test sender, which can only deliver
-//                       to the email address the Resend account was created with.
+// See src/lib/email-server.ts for the environment variables this needs.
 
-const DEFAULT_FROM = `${site.name} Website <onboarding@resend.dev>`;
-
-// Best-effort rate limit: 5 submissions per IP per 10 minutes. On serverless this is per
-// instance (memory isn't shared), so it slows bursts rather than being a hard guarantee.
-const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > RATE_LIMIT;
-}
-
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+// 5 enquiries per IP per 10 minutes (best effort).
+const isRateLimited = createRateLimiter(5, 10 * 60 * 1000);
 
 function buildEmail(d: ContactPayload) {
   const rows: [string, string][] = [
@@ -96,8 +75,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (rateLimited(ip)) {
+  if (isRateLimited(clientIp(request))) {
     return Response.json(
       { ok: false, error: "Too many messages from you recently. Please try again in a few minutes." },
       { status: 429 },
@@ -112,42 +90,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("[contact] RESEND_API_KEY is not set — cannot send enquiry email.");
-    return Response.json(
-      { ok: false, error: "Something went wrong and your message wasn't sent. Please try again later." },
-      { status: 500 },
-    );
-  }
-
   const data = result.data;
   const { text, html } = buildEmail(data);
-
-  try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
-      to: process.env.CONTACT_TO_EMAIL || site.email,
-      replyTo: data.email,
-      subject: `New enquiry from ${data.name}${data.tradeName ? ` – ${data.tradeName}` : ""} (${data.inquiryType})`,
-      text,
-      html,
-    });
-
-    if (error) {
-      console.error("[contact] Resend rejected the email:", error);
-      return Response.json(
-        { ok: false, error: "Something went wrong and your message wasn't sent. Please try again or email us directly." },
-        { status: 502 },
-      );
-    }
-  } catch (err) {
-    console.error("[contact] Failed to send enquiry email:", err);
-    return Response.json(
-      { ok: false, error: "Something went wrong and your message wasn't sent. Please try again or email us directly." },
-      { status: 502 },
-    );
+  const sent = await sendNotification({
+    tag: "contact",
+    replyTo: data.email,
+    subject: `${SUBJECT_PREFIX.enquiry} New enquiry from ${data.name}${data.tradeName ? ` – ${data.tradeName}` : ""} (${data.inquiryType})`,
+    text,
+    html,
+  });
+  if (!sent) {
+    return Response.json({ ok: false, error: GENERIC_SEND_ERROR }, { status: 502 });
   }
 
   return Response.json({ ok: true });

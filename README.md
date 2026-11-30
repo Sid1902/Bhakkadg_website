@@ -63,10 +63,16 @@ Some content was written to keep the build moving and is clearly placeholder:
 
 - **Contact details** (`src/lib/site.ts`) — email, phone, address, social links are placeholders. Update with real details.
 - **Testimonials** (`src/app/about/page.tsx`) — labeled "Placeholder Customer", swap for real reviews.
-- **Newsletter** — front-end only right now (no backend). Wire `src/components/newsletter.tsx` up to an email/API service before launch.
 - **Google Map** — the Contact page has a placeholder map panel; swap for a real embed once you have a confirmed address.
 
-## Contact Form (Resend)
+## Contact Form & Newsletter (Resend)
+
+Both forms email the business inbox through Resend (shared helper: `src/lib/email-server.ts`). Subjects are prefixed so they're easy to tell apart and filter:
+
+- `[Enquiry] New enquiry from <name> – <trade name> (<type>)` — contact form (`src/app/api/contact/route.ts`)
+- `[Newsletter] New subscriber: <email>` — "Let's Stay Connected" sign-up (`src/app/api/newsletter/route.ts`)
+
+### Contact form details
 
 The contact form posts to `src/app/api/contact/route.ts`, which validates the input and emails the enquiry via [Resend](https://resend.com). The email's Reply-To is the visitor's address, so replying in your inbox answers them directly.
 

@@ -40,6 +40,10 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"
 const PHONE_RE = /^[+()\-.\s\d]*$/;
 const LINE_BREAK_RE = /[\r\n]/;
 
+export function isValidEmail(email: string): boolean {
+  return email.length > 0 && email.length <= limits.emailMax && EMAIL_RE.test(email);
+}
+
 /**
  * Validates raw input. Returns either the cleaned payload or a map of
  * field name -> human-readable error message.
