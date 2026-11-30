@@ -8,6 +8,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { Meter } from "@/components/meter";
 import { MagneticButton } from "@/components/magnetic-button";
 import { AddToCart } from "@/components/add-to-cart";
+import { CART_ENABLED } from "@/lib/features";
 
 export function generateStaticParams() {
   return flavours.map((f) => ({ slug: f.slug }));
@@ -141,7 +142,7 @@ export default async function FlavourDetailPage({
                   </div>
                 ))}
               </div>
-              <AddToCart slug={f.slug} sizes={getSizes(f)} />
+              {CART_ENABLED && <AddToCart slug={f.slug} sizes={getSizes(f)} />}
             </div>
 
             <div className="mt-9">

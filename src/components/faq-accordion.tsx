@@ -1,5 +1,7 @@
 "use client";
 
+import { CART_ENABLED } from "@/lib/features";
+
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
@@ -23,7 +25,9 @@ const faqs = [
   },
   {
     q: "Is there an online store yet?",
-    a: "Yes! Add your favourite flavours to the cart and hit \"Buy Now via WhatsApp\" — we'll confirm your order and take payment directly over chat.",
+    a: CART_ENABLED
+      ? "Yes! Add your favourite flavours to the cart and hit \"Buy Now via WhatsApp\" — we'll confirm your order and take payment directly over chat."
+      : "Not yet — online ordering is coming soon. Until then, send us a message through the contact form or give us a call, and we'll help you place an order or find a stockist near you.",
   },
 ];
 

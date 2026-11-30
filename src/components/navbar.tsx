@@ -10,6 +10,7 @@ import { navLinks, site } from "@/lib/site";
 import { MagneticButton } from "@/components/magnetic-button";
 import { InstagramGlyph, FacebookGlyph, XGlyph } from "@/components/social-icons";
 import { useCart } from "@/lib/cart-context";
+import { CART_ENABLED } from "@/lib/features";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -75,6 +76,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
+          {CART_ENABLED && (
           <Link
             href="/cart"
             aria-label="View cart"
@@ -87,12 +89,14 @@ export function Navbar() {
               </span>
             )}
           </Link>
+          )}
           <MagneticButton href="/contact" className="!px-6 !py-2.5 text-xs">
             Get In Touch
           </MagneticButton>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          {CART_ENABLED && (
           <Link
             href="/cart"
             aria-label="View cart"
@@ -105,6 +109,7 @@ export function Navbar() {
               </span>
             )}
           </Link>
+          )}
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
