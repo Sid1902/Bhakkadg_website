@@ -50,7 +50,7 @@ export default function Home() {
       </section>
 
       {/* ---------- FEATURE STRIP (slow scrolling marquee) ---------- */}
-      <section aria-label="Why BHAKKADG'S" className="border-y border-border bg-white/60 py-4 sm:py-5">
+      <section aria-label="Why BHAKKADG'S" className="border-y border-border bg-white/60 py-5 sm:py-6">
         <div className="marquee-mask group overflow-hidden">
           {/* Two identical halves; the track slides by -50% so the loop is seamless. */}
           <div className="animate-marquee-slow flex w-max group-hover:[animation-play-state:paused]">
@@ -59,13 +59,12 @@ export default function Home() {
                 {Array.from({ length: 3 }, () => features)
                   .flat()
                   .map((item, i) => (
-                    <li key={`${item.title}-${i}`} className="flex shrink-0 items-center gap-3 pr-12 sm:pr-16">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary sm:h-10 sm:w-10">
-                        <item.icon size={18} />
+                    <li key={`${item.title}-${i}`} className="flex shrink-0 items-center gap-3 pr-14 sm:gap-4 sm:pr-20">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary sm:h-12 sm:w-12">
+                        <item.icon size={20} />
                       </span>
-                      <span className="whitespace-nowrap">
-                        <span className="font-heading text-sm font-bold text-brand-navy">{item.title}</span>
-                        <span className="mx-2 text-primary/60">·</span>
+                      <span className="flex flex-col whitespace-nowrap">
+                        <span className="font-heading text-sm font-bold text-brand-navy sm:text-base">{item.title}</span>
                         <span className="text-xs text-muted-foreground sm:text-sm">{item.body}</span>
                       </span>
                     </li>
