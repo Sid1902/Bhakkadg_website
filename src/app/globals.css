@@ -92,6 +92,21 @@
   }
   html {
     @apply font-sans scroll-smooth;
+    /* Stop any stray wide element from letting iOS pan/zoom the page sideways */
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: clip;
+  }
+  /* Instant taps on iOS: no double-tap-zoom delay, no grey flash */
+  a,
+  button,
+  [role="button"],
+  summary,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   :focus-visible {
     outline: 2px solid var(--brand-gold);

@@ -124,7 +124,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="navy-band fixed inset-0 z-[60] flex flex-col md:hidden"
+            className="navy-band fixed inset-0 z-[60] flex h-dvh flex-col overflow-y-auto overscroll-contain select-none md:hidden [-webkit-touch-callout:none]"
           >
             <div className="h-20 shrink-0" aria-hidden />
 
@@ -171,14 +171,14 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3, delay: 0.3 }}
-              className="container-brand flex shrink-0 items-center justify-between border-t border-white/10 py-6"
+              className="container-brand flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-white/10 py-6"
             >
-              <div className="flex flex-col gap-2 text-xs text-brand-cream/65">
-                <a href={`mailto:${site.email}`} className="flex min-h-11 items-center gap-2">
-                  <Mail size={14} className="text-primary" /> {site.email}
+              <div className="flex min-w-0 flex-col gap-1 text-xs text-brand-cream/65">
+                <a href={`mailto:${site.email}`} className="flex min-h-11 min-w-0 items-center gap-2">
+                  <Mail size={14} className="shrink-0 text-primary" /> <span className="truncate">{site.email}</span>
                 </a>
                 <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center gap-2">
-                  <Phone size={14} className="text-primary" /> {site.phone}
+                  <Phone size={14} className="shrink-0 text-primary" /> {site.phone}
                 </a>
               </div>
               <div className="flex gap-2.5">

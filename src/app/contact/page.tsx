@@ -42,8 +42,8 @@ export default function ContactPage() {
       </section>
 
       <section className="container-brand pb-24">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal className="rounded-[2rem] border border-border bg-card/40 p-7 sm:p-10">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <Reveal className="min-w-0 rounded-[2rem] border border-border bg-card/40 p-6 sm:p-10">
             <h2 className="font-heading text-2xl font-bold">Send us a message</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Fill out the form and our team will get back to you shortly.
@@ -53,8 +53,8 @@ export default function ContactPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="flex flex-col gap-6">
-            <div className="rounded-[2rem] border border-border bg-card/40 p-7 sm:p-10">
+          <Reveal delay={0.1} className="flex min-w-0 flex-col gap-6">
+            <div className="rounded-[2rem] border border-border bg-card/40 p-6 sm:p-10">
               <h3 className="font-heading text-lg font-bold">Contact Details</h3>
               <ul className="mt-6 space-y-5">
                 {details.map((d) => (
@@ -62,12 +62,12 @@ export default function ContactPage() {
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                       <d.icon size={16} />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         {d.label}
                       </p>
                       {d.href ? (
-                        <a href={d.href} className="text-sm font-medium transition-colors hover:text-primary">
+                        <a href={d.href} className="text-sm font-medium break-words [overflow-wrap:anywhere] transition-colors hover:text-primary">
                           {d.value}
                         </a>
                       ) : (
