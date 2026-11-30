@@ -63,8 +63,21 @@ Some content was written to keep the build moving and is clearly placeholder:
 
 - **Contact details** (`src/lib/site.ts`) — email, phone, address, social links are placeholders. Update with real details.
 - **Testimonials** (`src/app/about/page.tsx`) — labeled "Placeholder Customer", swap for real reviews.
-- **Contact form & newsletter** — both are front-end only right now (no backend). Wire `src/components/contact-form.tsx` and `src/components/newsletter.tsx` up to an email/API service (e.g. Resend, Formspree, a Next.js API route) before launch.
+- **Newsletter** — front-end only right now (no backend). Wire `src/components/newsletter.tsx` up to an email/API service before launch.
 - **Google Map** — the Contact page has a placeholder map panel; swap for a real embed once you have a confirmed address.
+
+## Contact Form (Resend)
+
+The contact form posts to `src/app/api/contact/route.ts`, which validates the input and emails the enquiry via [Resend](https://resend.com). The email's Reply-To is the visitor's address, so replying in your inbox answers them directly.
+
+Spam protection: a hidden honeypot field, a minimum fill time (3 s), field validation (shared in `src/lib/contact.ts`), and a light per-IP rate limit. If sending fails, the visitor sees an error instead of a false "Thanks".
+
+Setup — see `.env.example`:
+
+1. Create a Resend account (with the inbox that should receive enquiries) and an API key.
+2. Locally: put `RESEND_API_KEY=...` in `.env.local`.
+3. Production: add `RESEND_API_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy.
+4. Once your domain is verified in Resend, set `CONTACT_FROM_EMAIL` (e.g. `BHAKKADG'S <enquiries@yourdomain.com>`).
 
 ## Deploying
 

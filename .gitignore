@@ -46,3 +46,7 @@ next-env.d.ts
 
 # raw client asset bundle (already extracted into public/)
 *.zip
+
+.vercel
+.env*
+!.env.example
