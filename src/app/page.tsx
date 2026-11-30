@@ -94,9 +94,12 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <div className="no-scrollbar mt-14 -mx-6 flex snap-x snap-proximity gap-5 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-            {flavours.map((f, i) => (
-              <Reveal key={f.slug} delay={i * 0.06} className="w-[62vw] shrink-0 snap-center sm:w-auto">
+          {/* One reveal for the whole row: per-card scroll animations made cards bounce
+              up/down while swiping the horizontal carousel on phones. */}
+          <Reveal className="mt-14">
+          <div className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto overscroll-x-contain px-6 pb-2 [-webkit-overflow-scrolling:touch] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
+            {flavours.map((f) => (
+              <div key={f.slug} className="w-[62vw] max-w-[280px] shrink-0 snap-start sm:w-auto sm:max-w-none">
                 <Link href={`/flavours/${f.slug}`} className="group block">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] shadow-sm">
                     <PackVisual
@@ -111,9 +114,10 @@ export default function Home() {
                   </p>
                   <p className="text-center text-xs text-muted-foreground">{f.tasteTags.join(" · ")}</p>
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 

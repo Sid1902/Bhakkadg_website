@@ -25,7 +25,7 @@ export function PackVisual({
     <div className={`group relative aspect-video w-full overflow-hidden ${rounded} ${className}`}>
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-4 -z-10 rounded-[2.5rem] opacity-60 blur-2xl transition-opacity duration-500 group-hover:opacity-90"
+        className="pointer-events-none absolute -inset-4 -z-10 hidden rounded-[2.5rem] opacity-60 blur-2xl [@media(hover:hover)]:block transition-opacity duration-500 group-hover:opacity-90"
         style={{
           background: `radial-gradient(60% 60% at 50% 50%, ${flavour.colors.accent}55, transparent 75%)`,
         }}
