@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -7,16 +7,20 @@ import { BackToTop } from "@/components/back-to-top";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { CartProvider } from "@/lib/cart-context";
 
-const heading = Plus_Jakarta_Sans({
+// Fonts are self-hosted (src/app/fonts) so builds never depend on downloading from Google Fonts.
+// Variable fonts: one file per family covers every weight used on the site.
+const heading = localFont({
+  src: "./fonts/PlusJakartaSans-Variable.woff2",
   variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: "200 800",
+  display: "swap",
 });
 
-const body = Manrope({
+const body = localFont({
+  src: "./fonts/Manrope-Variable.woff2",
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "200 800",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
