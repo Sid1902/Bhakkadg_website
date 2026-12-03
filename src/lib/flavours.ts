@@ -169,13 +169,22 @@ export function getFlavour(slug: string) {
   return flavours.find((f) => f.slug === slug);
 }
 
-/** Placeholder price until real pack pricing is finalised — edit this one constant to change it everywhere. */
+/** Placeholder price until real pack pricing is finalised — used when a size has no price set. */
 export const DEFAULT_PRICE_INR = 40;
 
-/** Sizes with a guaranteed `price`, defaulting any unset size/price to a single standard pack. */
+/**
+ * Pack sizes and MRP (₹) shown on every product page, in the order they appear.
+ * Add a line per size, e.g. { label: "60 g", price: 50 }. The first one is selected by default.
+ * To give one flavour different sizes, set `sizes` on that flavour above instead.
+ */
+export const DEFAULT_SIZES: { label: string; price: number }[] = [
+  { label: "Standard Pack", price: DEFAULT_PRICE_INR },
+];
+
+/** Sizes with a guaranteed `price` (MRP): the flavour's own sizes, else DEFAULT_SIZES. */
 export function getSizes(f: Flavour): { label: string; price: number }[] {
   if (f.sizes && f.sizes.length > 0) {
     return f.sizes.map((s) => ({ label: s.label, price: s.price ?? DEFAULT_PRICE_INR }));
   }
-  return [{ label: "Standard Pack", price: DEFAULT_PRICE_INR }];
+  return DEFAULT_SIZES;
 }

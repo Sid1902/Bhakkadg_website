@@ -8,6 +8,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { Meter } from "@/components/meter";
 import { MagneticButton } from "@/components/magnetic-button";
 import { AddToCart } from "@/components/add-to-cart";
+import { SizeMrpPicker } from "@/components/size-mrp-picker";
 import { CART_ENABLED } from "@/lib/features";
 
 export function generateStaticParams() {
@@ -126,24 +127,9 @@ export default async function FlavourDetailPage({
               </div>
             </div>
 
-            {/* ---------- SIZES & PRICE ---------- */}
-            <div className="mt-10">
-              <h2 className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-brand-navy">
-                Pack Sizes
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2.5">
-                {getSizes(f).map((s) => (
-                  <div
-                    key={s.label}
-                    className="rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-brand-navy"
-                  >
-                    {s.label}
-                    <span className="ml-2 text-muted-foreground">₹{s.price}</span>
-                  </div>
-                ))}
-              </div>
-              {CART_ENABLED && <AddToCart slug={f.slug} sizes={getSizes(f)} />}
-            </div>
+            {/* ---------- SIZE & MRP ---------- */}
+            <SizeMrpPicker sizes={getSizes(f)} />
+            {CART_ENABLED && <AddToCart slug={f.slug} sizes={getSizes(f)} />}
 
             <div className="mt-9">
               <MagneticButton href="/contact">Become a Stockist/Distributor</MagneticButton>
