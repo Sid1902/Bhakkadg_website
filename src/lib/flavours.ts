@@ -178,7 +178,7 @@ export const DEFAULT_PRICE_INR = 40;
  * To give one flavour different sizes, set `sizes` on that flavour above instead.
  */
 export const DEFAULT_SIZES: { label: string; price: number }[] = [
-  { label: "Standard Pack", price: DEFAULT_PRICE_INR },
+  { label: "25g", price: DEFAULT_PRICE_INR },
 ];
 
 /** Sizes with a guaranteed `price` (MRP): the flavour's own sizes, else DEFAULT_SIZES. */
