@@ -40,6 +40,7 @@ export const flavours: Flavour[] = [
     occasion: "Movie Nights & Cozy weekends",
     images: [
       "/images/products/gallery/classic-butter.jpg",
+      "/images/products/gallery/classic-butter-back.jpg",
       "/images/products/label/classic-butter-nutrition.png",
       "/images/products/label/classic-butter-barcode.png",
       "/images/products/label/classic-butter-fssai.png",
@@ -68,6 +69,7 @@ export const flavours: Flavour[] = [
     occasion: "Date nights & Movie marathons",
     images: [
       "/images/products/gallery/italian-cheese.jpg",
+      "/images/products/gallery/italian-cheese-back.jpg",
       "/images/products/label/italian-cheese-nutrition.png",
       "/images/products/label/italian-cheese-barcode.png",
       "/images/products/label/italian-cheese-fssai.png",
@@ -96,6 +98,7 @@ export const flavours: Flavour[] = [
     occasion: "Sports screenings & Strolls",
     images: [
       "/images/products/gallery/indian-masala.jpg",
+      "/images/products/gallery/indian-masala-back.jpg",
       "/images/products/label/indian-masala-nutrition.png",
       "/images/products/label/indian-masala-barcode.png",
       "/images/products/label/indian-masala-fssai.png",
@@ -124,6 +127,7 @@ export const flavours: Flavour[] = [
     occasion: "Weekend grill nights & sundowners",
     images: [
       "/images/products/gallery/portugal-peri-peri.jpg",
+      "/images/products/gallery/portugal-peri-peri-back.jpg",
       "/images/products/label/portugal-peri-peri-nutrition.png",
       "/images/products/label/portugal-peri-peri-barcode.png",
       "/images/products/label/portugal-peri-peri-fssai.png",
