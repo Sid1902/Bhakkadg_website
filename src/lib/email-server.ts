@@ -84,3 +84,56 @@ export async function sendNotification(opts: {
     return false;
   }
 }
+
+export type SaveSubscriberResult = "created" | "already_subscribed" | "resubscribed" | "no_permission" | "failed";
+
+/**
+ * Saves a newsletter subscriber as a contact in Resend (Dashboard → Audience / Contacts).
+ * Needs a Resend API key with "Full access" (a "Sending access" key can't manage contacts).
+ *
+ * Optional env: RESEND_NEWSLETTER_SEGMENT_ID — also add the contact to this segment/list.
+ */
+export async function saveSubscriber(email: string): Promise<SaveSubscriberResult> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("[newsletter] RESEND_API_KEY is not set — cannot save contact.");
+    return "failed";
+  }
+  const segmentId = process.env.RESEND_NEWSLETTER_SEGMENT_ID?.trim();
+
+  try {
+    const resend = new Resend(apiKey);
+    const created = await resend.contacts.create({
+      email,
+      unsubscribed: false,
+      ...(segmentId ? { segments: [{ id: segmentId }] } : {}),
+    });
+    if (!created.error) return "created";
+
+    if (created.error.name === "restricted_api_key" || created.error.name === "invalid_access") {
+      console.error(
+        "[newsletter] The Resend API key can't manage contacts. Create a key with Full access and update RESEND_API_KEY.",
+        created.error,
+      );
+      return "no_permission";
+    }
+
+    // Most likely the contact already exists: look it up, and re-subscribe if they had unsubscribed.
+    const existing = await resend.contacts.get({ email });
+    if (existing.error || !existing.data) {
+      console.error("[newsletter] Could not save contact:", created.error, existing.error);
+      return "failed";
+    }
+    if (!existing.data.unsubscribed) return "already_subscribed";
+
+    const updated = await resend.contacts.update({ email, unsubscribed: false });
+    if (updated.error) {
+      console.error("[newsletter] Could not re-subscribe existing contact:", updated.error);
+      return "failed";
+    }
+    return "resubscribed";
+  } catch (err) {
+    console.error("[newsletter] Failed to save contact:", err);
+    return "failed";
+  }
+}

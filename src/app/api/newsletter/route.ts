@@ -6,12 +6,17 @@ import {
   clientIp,
   createRateLimiter,
   escapeHtml,
+  saveSubscriber,
   sendNotification,
 } from "@/lib/email-server";
 
-// Newsletter sign-ups are emailed to the business inbox with a "[Newsletter]" subject,
-// so they're easy to tell apart from "[Enquiry]" emails (and to filter into a label).
-// See src/lib/email-server.ts for the environment variables this needs.
+// Each sign-up is saved as a contact in Resend (Dashboard → Audience / Contacts), which de-duplicates,
+// handles unsubscribes and exports to CSV/Excel.
+//
+// An email notification ("[Newsletter] New subscriber: …") is sent only when:
+//   • saving the contact failed (so no sign-up is ever lost), or
+//   • NEWSLETTER_EMAIL_NOTIFICATIONS=on is set (to also get an email for every new subscriber).
+// See src/lib/email-server.ts for the other environment variables.
 
 /** A single email field takes a second to fill; anything faster is a bot. */
 const MIN_FILL_TIME_MS = 1500;
@@ -49,6 +54,13 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "Please enter a valid email address." }, { status: 400 });
   }
 
+  const saved = await saveSubscriber(email);
+  const contactStored = saved !== "failed" && saved !== "no_permission";
+  const notifyEveryNew = process.env.NEWSLETTER_EMAIL_NOTIFICATIONS === "on";
+  if (contactStored && !(notifyEveryNew && saved === "created")) {
+    return Response.json({ ok: true });
+  }
+
   const page = typeof body.page === "string" ? body.page : "";
   const source = PAGE_NAMES[page] ?? "Website";
   const when = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
@@ -74,6 +86,7 @@ export async function POST(request: Request) {
       <tr><td style="border:1px solid #e5e5e5;background:#fafafa;font-weight:bold">Date</td>
           <td style="border:1px solid #e5e5e5">${escapeHtml(when)} IST</td></tr>
     </table>
+    ${contactStored ? "" : '<p style="margin-top:16px;padding:10px;background:#fff4e5;border:1px solid #f5c26b;font-size:13px">Note: this subscriber could <b>not</b> be saved to the Resend contact list — please add them manually.</p>'}
     <p style="margin-top:24px;font-size:12px;color:#777">They asked to receive updates on new flavours, offers, and where to find ${escapeHtml(site.name)}.</p>
   </div>`;
 
