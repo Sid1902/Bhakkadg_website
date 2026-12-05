@@ -7,6 +7,7 @@ import { KernelShape } from "./popcorn";
 /** Real BHAKKADG'S pack cut-outs (from the pack artwork PDFs). The kid swaps between them. */
 export const PACKS = [
   "/images/premiere/pack-indian-masala.webp",
+  "/images/premiere/pack-classic-butter.webp",
   "/images/premiere/pack-italian-cheese.webp",
   "/images/premiere/pack-portugal-peri-peri.webp",
 ];
