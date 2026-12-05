@@ -11,7 +11,7 @@ const REVEAL_FLAG = "bhk_reveal";
  *
  * REVEAL_COVER_SCRIPT runs before the page paints, so the site doesn't flash before the curtain.
  */
-export const REVEAL_COVER_SCRIPT = `try{if(sessionStorage.getItem("${REVEAL_FLAG}"))document.documentElement.classList.add("bhk-reveal")}catch(e){}`;
+export const REVEAL_COVER_SCRIPT = `try{var v=sessionStorage.getItem("${REVEAL_FLAG}");if(v){document.documentElement.classList.add("bhk-reveal");window.__bhkReveal=v}}catch(e){}`;
 
 export function LaunchReveal() {
   const [curtain, setCurtain] = useState(false);

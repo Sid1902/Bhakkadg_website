@@ -50,7 +50,7 @@ export function PremiereScreen({ launchAt, serverNow, demo, launchLabel }: Props
     if (phase !== "burst") return;
     const id = setTimeout(() => {
       try {
-        sessionStorage.setItem(REVEAL_FLAG, "1");
+        sessionStorage.setItem(REVEAL_FLAG, demo ? "demo" : "1");
       } catch {}
       if (demo) window.location.replace("/");
       else window.location.reload();

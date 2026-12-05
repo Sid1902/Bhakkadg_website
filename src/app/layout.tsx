@@ -5,8 +5,8 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { BackToTop } from "@/components/back-to-top";
 import { ScrollToTop } from "@/components/scroll-to-top";
-import { Analytics } from "@vercel/analytics/next";
 import { CartProvider } from "@/lib/cart-context";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { LaunchReveal, REVEAL_COVER_SCRIPT } from "@/components/launch-reveal";
 
 // Fonts are self-hosted (src/app/fonts) so builds never depend on downloading from Google Fonts.
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <LaunchReveal />
         </CartProvider>
         {/* Vercel Web Analytics: cookie-free page views, see the Analytics tab in Vercel. */}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
