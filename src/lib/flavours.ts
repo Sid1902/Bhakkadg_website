@@ -169,8 +169,8 @@ export function getFlavour(slug: string) {
   return flavours.find((f) => f.slug === slug);
 }
 
-/** Placeholder price until real pack pricing is finalised — used when a size has no price set. */
-export const DEFAULT_PRICE_INR = 40;
+/** MRP (₹) of the 25g pack — used when a size has no price of its own. */
+export const DEFAULT_PRICE_INR = 30;
 
 /**
  * Pack sizes and MRP (₹) shown on every product page, in the order they appear.
