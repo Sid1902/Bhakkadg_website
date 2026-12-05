@@ -60,7 +60,7 @@ export default function FlavoursPage() {
                     </span>
                   </div>
                 </div>
-                <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-heading text-base font-bold text-brand-navy sm:justify-start sm:text-left">
+                <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-heading text-base font-bold text-brand-navy">
                   {f.displayName}
                   {f.comingSoon && <ComingSoonBadge />}
                 </p>
