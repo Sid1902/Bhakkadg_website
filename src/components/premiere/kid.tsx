@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { KernelShape } from "./popcorn";
 
@@ -75,42 +75,45 @@ export function PopcornKid({ mood = "munching", className }: { mood?: Mood; clas
       <path d="M232 268 Q246 296 222 304" fill="none" stroke={SLEEVE_EDGE} strokeWidth="25" strokeLinecap="round" />
       <path d="M232 268 Q246 296 222 304" fill="none" stroke={SLEEVE} strokeWidth="19" strokeLinecap="round" />
 
-      {/* the pack */}
+      {/* the pack — all three flavours are always drawn in the same spot and cross-fade, so nothing is
+          mounted/unmounted and the pack can't drift. The pivot is fixed at the gripping hand. */}
       <motion.g
-        style={{ transformBox: "fill-box", transformOrigin: "50% 90%" }}
+        style={{ transformBox: "view-box", transformOrigin: "222px 300px" }}
         animate={shocked ? { rotate: [-6, -11, -3, -9, -6] } : { rotate: -7 }}
         transition={shocked ? { duration: 0.35, repeat: Infinity } : { duration: 0.4 }}
       >
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.image
-            key={pack}
-            href={PACKS[pack]}
-            x="194"
-            y="168"
-            width="104"
-            height="163"
-            preserveAspectRatio="xMidYMid meet"
-            style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
-            initial={{ scale: 0.6, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.6, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 380, damping: 20 }}
-          />
-        </AnimatePresence>
-
-        {/* kernels popping out of the pack when shocked */}
-        {shocked &&
-          [0, 1, 2, 3].map((i) => (
-            <motion.g
-              key={i}
-              initial={{ x: 240 + i * 8, y: 182, opacity: 0 }}
-              animate={{ x: [240 + i * 8, 222 + i * 22], y: [182, 120 - (i % 2) * 24], opacity: [0, 1, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.18, ease: "easeOut" }}
-            >
-              <KernelShape />
-            </motion.g>
-          ))}
+        {PACKS.map((src, i) => {
+          const active = i === pack;
+          return (
+            <motion.image
+              key={src}
+              href={src}
+              x="194"
+              y="168"
+              width="104"
+              height="163"
+              preserveAspectRatio="xMidYMid meet"
+              style={{ transformBox: "view-box", transformOrigin: "246px 331px" }}
+              initial={false}
+              animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.7 }}
+              transition={active ? { type: "spring", stiffness: 380, damping: 20 } : { duration: 0.2 }}
+            />
+          );
+        })}
       </motion.g>
+
+      {/* kernels popping out of the pack when shocked (outside the rotating group) */}
+      {shocked &&
+        [0, 1, 2, 3].map((i) => (
+          <motion.g
+            key={i}
+            initial={{ x: 240 + i * 8, y: 182, opacity: 0 }}
+            animate={{ x: [240 + i * 8, 222 + i * 22], y: [182, 120 - (i % 2) * 24], opacity: [0, 1, 0] }}
+            transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.18, ease: "easeOut" }}
+          >
+            <KernelShape />
+          </motion.g>
+        ))}
       {/* hand gripping the pack */}
       <circle cx="220" cy="302" r="14" fill={SKIN} />
 
