@@ -224,3 +224,36 @@
   border-radius: 999px;
   border: 2px solid var(--brand-ink);
 }
+
+/* ---------- Launch premiere (src/components/premiere) ---------- */
+@keyframes premiere-fall {
+  from { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  to { transform: translate3d(4vw, 115vh, 0) rotate(540deg); }
+}
+.premiere-fall { animation: premiere-fall 16s linear infinite; }
+@keyframes premiere-sway {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(-4deg); }
+}
+@keyframes premiere-sway-rev {
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(4deg); }
+}
+.premiere-sway { animation: premiere-sway 9s ease-in-out infinite; }
+.premiere-sway-rev { animation: premiere-sway-rev 11s ease-in-out infinite; }
+@keyframes premiere-spin { to { transform: rotate(360deg); } }
+.premiere-spin { animation: premiere-spin 30s linear infinite; }
+
+/* Hide the site's header/footer/etc. while the premiere is on screen */
+body:has([data-premiere]) > *:not(main) { display: none !important; }
+
+/* Pre-paint cover right after the premiere hands over (removed by LaunchReveal; auto-fades as a fallback) */
+html.bhk-reveal body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 299;
+  background: var(--brand-navy-deep);
+  animation: bhk-cover-out 0.3s ease 3s forwards;
+}
+@keyframes bhk-cover-out { to { opacity: 0; visibility: hidden; } }

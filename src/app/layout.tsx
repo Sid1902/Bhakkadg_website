@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { BackToTop } from "@/components/back-to-top";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { CartProvider } from "@/lib/cart-context";
+import { LaunchReveal, REVEAL_COVER_SCRIPT } from "@/components/launch-reveal";
 
 // Fonts are self-hosted (src/app/fonts) so builds never depend on downloading from Google Fonts.
 // Variable fonts: one file per family covers every weight used on the site.
@@ -36,12 +37,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${heading.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* Covers the page before first paint right after the launch countdown, so the curtain reveal is seamless. */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_COVER_SCRIPT }} />
         <CartProvider>
           <ScrollToTop />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
           <BackToTop />
+          <LaunchReveal />
         </CartProvider>
       </body>
     </html>
