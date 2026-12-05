@@ -3,8 +3,8 @@
 
 export const REVEAL_FLAG = "bhk_reveal";
 export const INTRO_SEEN_KEY = "bhk_intro_seen";
-/** After launch, first-time visitors get the 10-second intro for this long (10 pm → 12 am). */
-export const INTRO_WINDOW_MS = 2 * 60 * 60 * 1000;
+/** After launch, first-time visitors get the 10-second intro for this long (24 hours from launch). */
+export const INTRO_WINDOW_MS = 24 * 60 * 60 * 1000;
 export const REVEAL_EVENT = "bhk:reveal";
 
 /**

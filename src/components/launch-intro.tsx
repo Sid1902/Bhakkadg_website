@@ -12,7 +12,7 @@ declare global {
 }
 
 /**
- * Launch night only (launch → +2 h): a first-time visitor gets the final 10-second countdown and POP,
+ * For 24 hours after launch: a first-time visitor gets the final 10-second countdown and POP,
  * then the curtain opens on the page they asked for. Shown once per browser.
  */
 export function LaunchIntro() {
