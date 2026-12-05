@@ -64,10 +64,8 @@ export function PopcornKid({ mood = "munching", className }: { mood?: Mood; clas
       {/* body / t-shirt */}
       <path d="M74 340 C74 284 100 240 160 238 C220 240 246 284 246 340 Z" fill={SHIRT} />
       <path d="M136 241 Q160 262 184 241" fill="none" stroke={NAVY} strokeWidth="5" strokeLinecap="round" />
-      <circle cx="132" cy="298" r="13" fill={NAVY} />
-      <text x="132" y="303.5" textAnchor="middle" fontSize="15" fontWeight="800" fill={SHIRT} fontFamily="var(--font-heading), sans-serif">
-        B
-      </text>
+      {/* BHAKKADG'S logo badge on the t-shirt */}
+      <image href="/images/premiere/logo-badge.webp" x="121" y="279" width="38" height="38" />
 
       {/* neck */}
       <rect x="146" y="206" width="28" height="36" rx="10" fill={SKIN_SHADE} />
