@@ -7,6 +7,7 @@ import { BackToTop } from "@/components/back-to-top";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { CartProvider } from "@/lib/cart-context";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { site } from "@/lib/site";
 import { LaunchReveal, REVEAL_COVER_SCRIPT } from "@/components/launch-reveal";
 
 // Fonts are self-hosted (src/app/fonts) so builds never depend on downloading from Google Fonts.
@@ -26,6 +27,7 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: "BHAKKADG'S — Pop the World",
   description:
     "BHAKKADG'S is a premium, globally-inspired popcorn brand. Thai Chilli, Classic Butter Flavour, Portugal Peri-Peri, Italian Cheese and Indian Masala — small-batch, bold-flavoured popcorn made for bhakkads everywhere.",

@@ -1,4 +1,6 @@
 export const site = {
+  /** Main public address (bhakkadgs.com redirects here). Used for the sitemap, robots.txt and share links. */
+  url: "https://www.bhakkadgs.com",
   name: "BHAKKADG'S",
   tagline: "Pop the World",
   subTagline: "Small batch popcorn, globally inspired.",
