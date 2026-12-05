@@ -68,7 +68,8 @@ export function validateContact(
   else if (email.length > limits.emailMax || !EMAIL_RE.test(email))
     errors.email = "Please enter a valid email address.";
 
-  if (phone) {
+  if (!phone) errors.phone = "Please enter your phone number.";
+  else {
     const digits = phone.replace(/\D/g, "");
     if (phone.length > limits.phoneMax || !PHONE_RE.test(phone) || digits.length < 7)
       errors.phone = "Please enter a valid phone number.";

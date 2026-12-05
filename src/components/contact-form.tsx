@@ -100,7 +100,7 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Trade Name" name="tradeName" placeholder="Your shop / business name" maxLength={limits.tradeNameMax} autoComplete="organization" error={fieldErrors.tradeName} />
-        <Field label="Phone" name="phone" type="tel" placeholder="+91 00000 00000" maxLength={limits.phoneMax} autoComplete="tel" error={fieldErrors.phone} />
+        <Field label="Phone" name="phone" type="tel" required placeholder="+91 00000 00000" maxLength={limits.phoneMax} autoComplete="tel" error={fieldErrors.phone} />
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
