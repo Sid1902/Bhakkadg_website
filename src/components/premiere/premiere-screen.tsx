@@ -11,12 +11,19 @@ const FINAL_SECONDS = 10;
 const BURST_MS = 1900;
 const FLAVOURS = ["Thai Chilli", "Classic Butter", "Portugal Peri-Peri", "Italian Cheese", "Indian Masala"];
 
-type Props = { launchAt: number; serverNow: number; demo: boolean; launchLabel: string };
+type Props = {
+  launchAt: number;
+  serverNow: number;
+  demo: boolean;
+  launchLabel: string;
+  /** Intro mode (after launch): called when the POP finishes instead of reloading the page. */
+  onDone?: () => void;
+};
 
 /**
  * The launch "premiere": waiting room with a flip countdown → giant final-10 countdown → popcorn burst → site.
  */
-export function PremiereScreen({ launchAt, serverNow, demo, launchLabel }: Props) {
+export function PremiereScreen({ launchAt, serverNow, demo, launchLabel, onDone }: Props) {
   const reduce = useReducedMotion() ?? false;
   const [now, setNow] = useState(serverNow);
   const offset = useRef(0);
@@ -49,6 +56,7 @@ export function PremiereScreen({ launchAt, serverNow, demo, launchLabel }: Props
   useEffect(() => {
     if (phase !== "burst") return;
     const id = setTimeout(() => {
+      if (onDone) return onDone();
       try {
         sessionStorage.setItem(REVEAL_FLAG, demo ? "demo" : "1");
       } catch {}
@@ -56,11 +64,11 @@ export function PremiereScreen({ launchAt, serverNow, demo, launchLabel }: Props
       else window.location.reload();
     }, reduce ? 600 : BURST_MS);
     return () => clearTimeout(id);
-  }, [phase, demo, reduce]);
+  }, [phase, demo, reduce, onDone]);
 
   return (
     <div
-      data-premiere
+      data-premiere={onDone ? "intro" : ""}
       className="fixed inset-0 z-[200] overflow-x-hidden overflow-y-auto overscroll-contain bg-brand-navy-deep text-brand-cream"
     >
       <AnimatePresence mode="wait">

@@ -245,10 +245,11 @@
 .premiere-spin { animation: premiere-spin 30s linear infinite; }
 
 /* Hide the site's header/footer/etc. while the premiere is on screen */
-body:has([data-premiere]) > *:not(main) { display: none !important; }
+body:has([data-premiere]) > :is(header, footer) { display: none !important; }
 
 /* Pre-paint cover right after the premiere hands over (removed by LaunchReveal; auto-fades as a fallback) */
-html.bhk-reveal body::after {
+html.bhk-reveal body::after,
+html.bhk-intro body::after {
   content: "";
   position: fixed;
   inset: 0;

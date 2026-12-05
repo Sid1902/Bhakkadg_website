@@ -27,7 +27,7 @@ const beforeSend: BeforeSend = (event) => {
     return { ...event, url: url.toString() };
   }
 
-  if (document.querySelector("[data-premiere]")) {
+  if (document.querySelector('[data-premiere]:not([data-premiere="intro"])')) {
     url.pathname = url.searchParams.has("demo") ? "/premiere-demo" : "/premiere";
     url.search = "";
     return { ...event, url: url.toString() };

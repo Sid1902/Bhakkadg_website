@@ -3,15 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const REVEAL_FLAG = "bhk_reveal";
-
-/**
- * Runs right after the premiere countdown hands over to the site: curtains open and a
- * "We're live!" toast appears. Does nothing on normal visits.
- *
- * REVEAL_COVER_SCRIPT runs before the page paints, so the site doesn't flash before the curtain.
- */
-export const REVEAL_COVER_SCRIPT = `try{var v=sessionStorage.getItem("${REVEAL_FLAG}");if(v){document.documentElement.classList.add("bhk-reveal");window.__bhkReveal=v}}catch(e){}`;
+import { REVEAL_EVENT, REVEAL_FLAG } from "@/lib/launch-reveal-shared";
 
 export function LaunchReveal() {
   const [curtain, setCurtain] = useState(false);
@@ -23,23 +15,29 @@ export function LaunchReveal() {
       flagged = !!sessionStorage.getItem(REVEAL_FLAG);
       sessionStorage.removeItem(REVEAL_FLAG);
     } catch {}
-    if (!flagged) return;
-    const t0 = setTimeout(() => {
-      setCurtain(true);
-      setToast(true);
-    }, 0);
-    const t1 = setTimeout(() => setCurtain(false), 1700);
-    const t2 = setTimeout(() => setToast(false), 5200);
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const play = () => {
+      timers.push(
+        setTimeout(() => {
+          setCurtain(true);
+          setToast(true);
+        }, 0),
+        setTimeout(() => setCurtain(false), 1700),
+        setTimeout(() => setToast(false), 5200),
+      );
+    };
+    if (flagged) play();
+    // The post-launch intro (LaunchIntro) asks for the curtain when its POP finishes.
+    window.addEventListener(REVEAL_EVENT, play);
     return () => {
-      clearTimeout(t0);
-      clearTimeout(t1);
-      clearTimeout(t2);
+      window.removeEventListener(REVEAL_EVENT, play);
+      timers.forEach(clearTimeout);
     };
   }, []);
 
   // Once our curtain is on screen, drop the pre-paint cover.
   useEffect(() => {
-    if (curtain) requestAnimationFrame(() => document.documentElement.classList.remove("bhk-reveal"));
+    if (curtain) requestAnimationFrame(() => document.documentElement.classList.remove("bhk-reveal", "bhk-intro"));
   }, [curtain]);
 
   return (

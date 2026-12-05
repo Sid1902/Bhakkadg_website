@@ -8,7 +8,10 @@ import { ScrollToTop } from "@/components/scroll-to-top";
 import { CartProvider } from "@/lib/cart-context";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { site } from "@/lib/site";
-import { LaunchReveal, REVEAL_COVER_SCRIPT } from "@/components/launch-reveal";
+import { LaunchReveal } from "@/components/launch-reveal";
+import { coverScript } from "@/lib/launch-reveal-shared";
+import { LaunchIntro } from "@/components/launch-intro";
+import { getLaunchAt } from "@/lib/launch";
 
 // Fonts are self-hosted (src/app/fonts) so builds never depend on downloading from Google Fonts.
 // Variable fonts: one file per family covers every weight used on the site.
@@ -41,13 +44,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {/* Covers the page before first paint right after the launch countdown, so the curtain reveal is seamless. */}
-        <script dangerouslySetInnerHTML={{ __html: REVEAL_COVER_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: coverScript(getLaunchAt()) }} />
         <CartProvider>
           <ScrollToTop />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
           <BackToTop />
+          <LaunchIntro />
           <LaunchReveal />
         </CartProvider>
         {/* Vercel Web Analytics: cookie-free page views, see the Analytics tab in Vercel. */}
