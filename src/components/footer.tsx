@@ -68,9 +68,15 @@ export function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-brand-cream/65">
             {flavours.map((f) => (
               <li key={f.slug}>
-                <Link href={`/flavours/${f.slug}`} className="transition-colors hover:text-brand-cream">
-                  {f.displayName}
-                </Link>
+                {f.comingSoon ? (
+                  <span>
+                    {f.displayName} <span className="text-xs text-primary/80">(coming soon)</span>
+                  </span>
+                ) : (
+                  <Link href={`/flavours/${f.slug}`} className="transition-colors hover:text-brand-cream">
+                    {f.displayName}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

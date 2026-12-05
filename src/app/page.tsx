@@ -6,6 +6,8 @@ import { PackVisual } from "@/components/pack-visual";
 import { GradientBlob } from "@/components/gradient-blob";
 import { Newsletter } from "@/components/newsletter";
 import Link from "next/link";
+import { ComingSoonBadge } from "@/components/coming-soon-badge";
+import type { Flavour } from "@/lib/flavours";
 import Image from "next/image";
 
 const features = [
@@ -100,7 +102,7 @@ export default function Home() {
           <div className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto overscroll-x-contain px-6 pb-2 [-webkit-overflow-scrolling:touch] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
             {flavours.map((f) => (
               <div key={f.slug} className="w-[62vw] max-w-[280px] shrink-0 snap-start sm:w-auto sm:max-w-none">
-                <Link href={`/flavours/${f.slug}`} className="group block">
+                <FlavourCardLink flavour={f}>
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] shadow-sm">
                     <PackVisual
                       flavour={f}
@@ -109,11 +111,12 @@ export default function Home() {
                       sizes="(max-width: 640px) 62vw, (max-width: 1024px) 30vw, 320px"
                     />
                   </div>
-                  <p className="mt-3 text-center font-heading text-base font-bold text-brand-navy">
+                  <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-heading text-base font-bold text-brand-navy">
                     {f.displayName}
+                    {f.comingSoon && <ComingSoonBadge />}
                   </p>
                   <p className="text-center text-xs text-muted-foreground">{f.tasteTags.join(" · ")}</p>
-                </Link>
+                </FlavourCardLink>
               </div>
             ))}
           </div>
@@ -178,5 +181,21 @@ function HeroCopy() {
         </div>
       </Reveal>
     </div>
+  );
+}
+
+/** Launched flavours link to their page; "coming soon" ones are a plain, non-clickable card. */
+function FlavourCardLink({ flavour, children }: { flavour: Flavour; children: React.ReactNode }) {
+  if (flavour.comingSoon) {
+    return (
+      <div className="block cursor-default" aria-label={`${flavour.displayName} — coming soon`}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <Link href={`/flavours/${flavour.slug}`} className="group block">
+      {children}
+    </Link>
   );
 }

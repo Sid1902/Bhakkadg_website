@@ -22,6 +22,8 @@ export type Flavour = {
   /** Extra gallery images (e.g. pack back) beyond the default `{slug}.png` front shot. */
   images?: string[];
   sizes?: { label: string; price?: number }[];
+  /** Shown with a "Coming soon" label; its card isn't clickable and its page isn't reachable. */
+  comingSoon?: boolean;
 };
 
 export const flavours: Flavour[] = [
@@ -143,6 +145,7 @@ export const flavours: Flavour[] = [
   },
   {
     slug: "thai-chilli",
+    comingSoon: true,
     name: "Thai Chilli",
     displayName: "Thai Chilli",
     tagline: "Spicy Burst of Flavours!",
@@ -168,6 +171,9 @@ export const flavours: Flavour[] = [
 export function getFlavour(slug: string) {
   return flavours.find((f) => f.slug === slug);
 }
+
+/** Flavours that have their own page (i.e. not "coming soon"). */
+export const launchedFlavours = flavours.filter((f) => !f.comingSoon);
 
 /** MRP (₹) of the 25g pack — used when a size has no price of its own. */
 export const DEFAULT_PRICE_INR = 30;

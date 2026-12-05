@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ComingSoonBadge } from "@/components/coming-soon-badge";
+import type { Flavour } from "@/lib/flavours";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { flavours } from "@/lib/flavours";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
@@ -34,8 +36,12 @@ export default function FlavoursPage() {
         <RevealGroup className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
           {flavours.map((f) => (
             <RevealItem key={f.slug}>
-              <Link href={`/flavours/${f.slug}`} className="group block focus-visible:outline-none">
-                <div className="relative aspect-square overflow-hidden rounded-[1.5rem] shadow-sm ring-1 ring-black/[0.03] transition-transform duration-300 group-hover:-translate-y-1 group-focus-visible:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-primary">
+              <CardLink flavour={f}>
+                <div
+                  className={`relative aspect-square overflow-hidden rounded-[1.5rem] shadow-sm ring-1 ring-black/[0.03] transition-transform duration-300 ${
+                    f.comingSoon ? "" : "group-hover:-translate-y-1 group-focus-visible:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-primary"
+                  }`}
+                >
                   <PackVisual
                     flavour={f}
                     rounded="rounded-[1.5rem]"
@@ -44,7 +50,7 @@ export default function FlavoursPage() {
                   />
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 flex items-end justify-end p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className={`pointer-events-none absolute inset-0 flex items-end justify-end p-3 opacity-0 transition-opacity duration-300 ${f.comingSoon ? "hidden" : "group-hover:opacity-100"}`}
                   >
                     <span
                       className="flex h-8 w-8 items-center justify-center rounded-full"
@@ -54,10 +60,11 @@ export default function FlavoursPage() {
                     </span>
                   </div>
                 </div>
-                <p className="mt-3 text-center font-heading text-base font-bold text-brand-navy sm:text-left">
+                <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-heading text-base font-bold text-brand-navy sm:justify-start sm:text-left">
                   {f.displayName}
+                  {f.comingSoon && <ComingSoonBadge />}
                 </p>
-              </Link>
+              </CardLink>
             </RevealItem>
           ))}
         </RevealGroup>
@@ -82,5 +89,21 @@ export default function FlavoursPage() {
         </Reveal>
       </section>
     </div>
+  );
+}
+
+/** Launched flavours link to their page; "coming soon" ones are a plain, non-clickable card. */
+function CardLink({ flavour, children }: { flavour: Flavour; children: React.ReactNode }) {
+  if (flavour.comingSoon) {
+    return (
+      <div className="block cursor-default" aria-label={`${flavour.displayName} — coming soon`}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <Link href={`/flavours/${flavour.slug}`} className="group block focus-visible:outline-none">
+      {children}
+    </Link>
   );
 }

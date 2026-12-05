@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ChevronRight, Flame, Utensils, CalendarHeart, Sparkles, ArrowLeft, ArrowRight } from "lucide-react";
-import { flavours, getFlavour, getSizes } from "@/lib/flavours";
+import { getFlavour, getSizes, launchedFlavours } from "@/lib/flavours";
 import { Reveal } from "@/components/reveal";
 import { ProductGallery } from "@/components/product-gallery";
 import { Meter } from "@/components/meter";
@@ -12,7 +12,7 @@ import { SizeMrpPicker } from "@/components/size-mrp-picker";
 import { CART_ENABLED } from "@/lib/features";
 
 export function generateStaticParams() {
-  return flavours.map((f) => ({ slug: f.slug }));
+  return launchedFlavours.map((f) => ({ slug: f.slug }));
 }
 
 export async function generateMetadata({
@@ -39,12 +39,13 @@ export default async function FlavourDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = flavours.findIndex((f) => f.slug === slug);
+  if (getFlavour(slug)?.comingSoon) redirect("/flavours");
+  const index = launchedFlavours.findIndex((f) => f.slug === slug);
   if (index === -1) notFound();
 
-  const f = flavours[index];
-  const prev = flavours[(index - 1 + flavours.length) % flavours.length];
-  const next = flavours[(index + 1) % flavours.length];
+  const f = launchedFlavours[index];
+  const prev = launchedFlavours[(index - 1 + launchedFlavours.length) % launchedFlavours.length];
+  const next = launchedFlavours[(index + 1) % launchedFlavours.length];
 
   // Placeholder gallery until real front/back/lifestyle shots are supplied per flavour.
   const frontImage = `/images/products/${f.slug}.png`;
