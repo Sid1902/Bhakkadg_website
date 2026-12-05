@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Flavour } from "@/lib/flavours";
+import { getMainImage, type Flavour } from "@/lib/flavours";
 
 type PackVisualProps = {
   flavour: Flavour;
@@ -31,7 +31,7 @@ export function PackVisual({
         }}
       />
       <Image
-        src={`/images/products/${flavour.slug}.png`}
+        src={getMainImage(flavour)}
         alt={`${flavour.displayName} popcorn — ${flavour.tagline}`}
         fill
         sizes={sizes}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChevronRight, Flame, Utensils, CalendarHeart, Sparkles, ArrowLeft, ArrowRight } from "lucide-react";
-import { getFlavour, getSizes, launchedFlavours } from "@/lib/flavours";
+import { getFlavour, getMainImage, getSizes, launchedFlavours } from "@/lib/flavours";
 import { Reveal } from "@/components/reveal";
 import { ProductGallery } from "@/components/product-gallery";
 import { Meter } from "@/components/meter";
@@ -48,7 +48,7 @@ export default async function FlavourDetailPage({
   const next = launchedFlavours[(index + 1) % launchedFlavours.length];
 
   // Placeholder gallery until real front/back/lifestyle shots are supplied per flavour.
-  const frontImage = `/images/products/${f.slug}.png`;
+  const frontImage = getMainImage(f);
   const galleryImages = f.images && f.images.length > 0 ? f.images : [frontImage, frontImage, frontImage];
 
   return (

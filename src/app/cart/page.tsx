@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, Trash2, ArrowLeft } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
+import { getFlavour, getMainImage } from "@/lib/flavours";
 import { buildOrderMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppGlyph } from "@/components/social-icons";
 
@@ -40,7 +41,7 @@ export default function CartPage() {
         {resolvedItems.map((item) => (
           <div key={`${item.slug}-${item.sizeLabel}`} className="flex items-center gap-4 p-5">
             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-secondary">
-              <Image src={`/images/products/${item.slug}.png`} alt={item.name} fill sizes="64px" className="object-cover" />
+              <Image src={getMainImage(getFlavour(item.slug) ?? { slug: item.slug })} alt={item.name} fill sizes="64px" className="object-cover" />
             </div>
 
             <div className="flex-1">

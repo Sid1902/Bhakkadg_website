@@ -172,6 +172,11 @@ export function getFlavour(slug: string) {
   return flavours.find((f) => f.slug === slug);
 }
 
+/** Main pack picture: the first gallery image when supplied, else the original scene shot. */
+export function getMainImage(f: Pick<Flavour, "slug" | "images">): string {
+  return f.images?.[0] ?? `/images/products/${f.slug}.png`;
+}
+
 /** Flavours that have their own page (i.e. not "coming soon"). */
 export const launchedFlavours = flavours.filter((f) => !f.comingSoon);
 
