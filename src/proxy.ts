@@ -56,6 +56,7 @@ function noStore(res: NextResponse) {
 const FILE_RE = /\.[a-z0-9]+$/i;
 
 export const config = {
-  // Pages only: skip API routes and Next internals (files are skipped above).
-  matcher: ["/((?!api/|_next/static|_next/image|favicon.ico).*)"],
+  // Pages only: skip API routes, Next internals and Vercel's own endpoints such as
+  // analytics (/_vercel/insights). Files are skipped above.
+  matcher: ["/((?!api/|_next/static|_next/image|_vercel|favicon.ico).*)"],
 };
