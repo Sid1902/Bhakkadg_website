@@ -98,11 +98,18 @@ function WaitingRoom({
   reduce: boolean;
 }) {
   const total = Math.ceil(remainingMs / 1000);
-  const h = Math.floor(total / 3600);
+  const days = Math.floor(total / 86400);
+  const h = Math.floor((total % 86400) / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
-  const units: [string, number][] = h > 0 ? [["Hours", h], ["Minutes", m], ["Seconds", s]] : [["Minutes", m], ["Seconds", s]];
-  const timeText = `${h > 0 ? `${h} hours ` : ""}${m} minutes ${s} seconds`;
+  const units: [string, number][] =
+    days > 0
+      ? [["Days", days], ["Hours", h], ["Minutes", m], ["Seconds", s]]
+      : h > 0
+        ? [["Hours", h], ["Minutes", m], ["Seconds", s]]
+        : [["Minutes", m], ["Seconds", s]];
+  const compact = units.length > 2; // smaller digits so 3–4 units fit on a phone
+  const timeText = `${days > 0 ? `${days} days ` : ""}${days > 0 || h > 0 ? `${h} hours ` : ""}${m} minutes ${s} seconds`;
 
   return (
     <div className="relative flex min-h-dvh flex-col">
@@ -144,14 +151,16 @@ function WaitingRoom({
         >
           <p className="text-xs font-semibold tracking-[0.35em] text-primary uppercase">Premiere starts in</p>
 
-          <div className="mt-4 flex items-start justify-center gap-2.5 sm:gap-4 md:justify-start" role="timer" aria-label={timeText}>
+          <div className={`mt-4 flex items-start justify-center md:justify-start ${compact ? "gap-1.5 sm:gap-3" : "gap-2.5 sm:gap-4"}`} role="timer" aria-label={timeText}>
             {units.map(([label, value], i) => (
-              <div key={label} className="flex items-start gap-2.5 sm:gap-4">
-                {i > 0 && <span className="mt-[0.35em] font-heading text-4xl font-bold text-primary/70 sm:text-6xl">:</span>}
+              <div key={label} className={`flex items-start ${compact ? "gap-1.5 sm:gap-3" : "gap-2.5 sm:gap-4"}`}>
+                {i > 0 && (
+                  <span className={`mt-[0.3em] font-heading font-bold text-primary/70 ${compact ? "text-2xl md:text-2xl lg:text-3xl xl:text-4xl sm:text-4xl" : "text-4xl sm:text-6xl"}`}>:</span>
+                )}
                 <div className="flex flex-col items-center">
                   <div className="flex gap-1.5 sm:gap-2">
                     {String(value).padStart(2, "0").split("").map((d, j) => (
-                      <FlipDigit key={j} digit={d} reduce={reduce} />
+                      <FlipDigit key={j} digit={d} reduce={reduce} compact={compact} />
                     ))}
                   </div>
                   <span className="mt-2 text-[10px] font-semibold tracking-[0.3em] text-brand-cream/55 uppercase">{label}</span>
@@ -192,9 +201,16 @@ function WaitingRoom({
   );
 }
 
-function FlipDigit({ digit, reduce }: { digit: string; reduce: boolean }) {
+// Compact sizes: phone → tablet (full width) → md two-column (narrow) → lg → xl.
+const DIGIT_SIZE = {
+  normal: "h-[4.2rem] w-[3rem] text-4xl sm:h-[6rem] sm:w-[4.3rem] sm:text-6xl",
+  compact:
+    "h-[2.7rem] w-[1.8rem] text-2xl rounded-lg sm:h-[4.5rem] sm:w-[3.2rem] sm:text-4xl md:h-[2.7rem] md:w-[1.8rem] md:text-2xl lg:h-[3.8rem] lg:w-[2.6rem] lg:text-3xl xl:h-[4.2rem] xl:w-[3rem] xl:text-4xl",
+};
+
+function FlipDigit({ digit, reduce, compact = false }: { digit: string; reduce: boolean; compact?: boolean }) {
   return (
-    <span className="relative inline-flex h-[4.2rem] w-[3rem] overflow-hidden rounded-xl bg-gradient-to-b from-[#16294a] to-[#0b1a33] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_24px_rgba(0,0,0,0.35)] [perspective:400px] sm:h-[6rem] sm:w-[4.3rem]">
+    <span className={`relative inline-flex overflow-hidden rounded-xl bg-gradient-to-b from-[#16294a] to-[#0b1a33] font-heading shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_24px_rgba(0,0,0,0.35)] [perspective:400px] ${DIGIT_SIZE[compact ? "compact" : "normal"]}`}>
       <AnimatePresence initial={false} mode="popLayout">
         <motion.span
           key={digit}
@@ -203,7 +219,7 @@ function FlipDigit({ digit, reduce }: { digit: string; reduce: boolean }) {
           exit={reduce ? { opacity: 0 } : { rotateX: 90, opacity: 0 }}
           transition={{ duration: reduce ? 0.15 : 0.35, ease: "easeOut" }}
           style={{ transformOrigin: "50% 50%" }}
-          className="absolute inset-0 flex items-center justify-center font-heading text-4xl font-extrabold text-primary tabular-nums sm:text-6xl"
+          className="absolute inset-0 flex items-center justify-center font-extrabold text-primary tabular-nums"
         >
           {digit}
         </motion.span>
