@@ -26,6 +26,7 @@ export async function generateMetadata({
   return {
     title: `${flavour.displayName} — BHAKKADG'S`,
     description: flavour.description,
+    alternates: { canonical: `/flavours/${flavour.slug}` },
   };
 }
 

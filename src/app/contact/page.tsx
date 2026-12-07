@@ -10,6 +10,7 @@ import { InstagramGlyph, FacebookGlyph, XGlyph } from "@/components/social-icons
 export const metadata: Metadata = {
   title: "Contact — BHAKKADG'S",
   description: "Get in touch with BHAKKADG'S — retailers, distributors and fellow bhakkads all welcome.",
+  alternates: { canonical: "/contact" },
 };
 
 const details = [

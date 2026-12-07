@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "About Us — BHAKKADG'S",
   description:
     "The story behind BHAKKADG'S — small batch, globally-inspired popcorn made for every bhakkad chasing bold flavour.",
+  alternates: { canonical: "/about" },
 };
 
 const SHOW_JOURNEY = false;

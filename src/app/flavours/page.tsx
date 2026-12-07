@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Flavours — BHAKKADG'S",
   description:
     "Every BHAKKADG'S popcorn flavour in one place — Thai Chilli, Classic Butter Flavour, Portugal Peri-Peri, Italian Cheese and Indian Masala.",
+  alternates: { canonical: "/flavours" },
 };
 
 export default function FlavoursPage() {

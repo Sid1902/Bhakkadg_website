@@ -9,12 +9,16 @@ import Link from "next/link";
 import { ComingSoonBadge } from "@/components/coming-soon-badge";
 import type { Flavour } from "@/lib/flavours";
 import Image from "next/image";
+import type { Metadata } from "next";
 
 const features = [
   { icon: Leaf, title: "Made with Rice Bran Oil", body: "Zero palm oil used" },
   { icon: ShieldCheck, title: "Premium Quality", body: "Finest ingredients, best taste" },
   { icon: Wind, title: "Air Popped", body: "Light, crunchy, never fried" },
 ];
+
+// Official address of the home page for search engines (full URL comes from metadataBase in the layout).
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
